@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
 CLEANED_FILE = DATA_DIR / "water_hourly_cleaned_all.csv"
 PREDICTIONS_FILE = DATA_DIR / "walkforward_predictions_all.csv"
@@ -27,7 +27,7 @@ def load_sources():
 
     if missing_files:
         raise FileNotFoundError(
-            "Missing data files in C:\\watertwin\\data: "
+            f"Missing data files in {DATA_DIR}: "
             + ", ".join(missing_files)
         )
 
